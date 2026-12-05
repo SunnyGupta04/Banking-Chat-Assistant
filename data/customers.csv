@@ -1,0 +1,11 @@
+customer_id,name,account_no,account_type,balance
+C001,Ravi Kumar,XXXX102824,Savings,53278
+C001,Ravi Kumar,XXXX115506,Current,82098
+C002,Anita Sharma,XXXX204657,Savings,68289
+C002,Anita Sharma,XXXX212679,Current,138696
+C003,Mohan Rao,XXXX309935,Savings,61395
+C003,Mohan Rao,XXXX317912,Current,54165
+C004,Priya Nair,XXXX401488,Savings,62280
+C004,Priya Nair,XXXX414582,Current,80495
+C005,Arjun Mehta,XXXX509279,Savings,128907
+C005,Arjun Mehta,XXXX511434,Current,123563

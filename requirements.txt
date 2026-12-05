@@ -1,0 +1,20 @@
+# Python libraries this project needs.
+# Install them all with:  pip install -r requirements.txt
+
+# Streamlit: builds the chat web page using only Python code.
+streamlit>=1.38
+
+# Groq: official Python client to talk to the Groq API (free tier) for AI replies.
+groq>=0.11
+
+# python-dotenv: loads the GROQ_API_KEY from the .env file so it is not written in code.
+python-dotenv>=1.0
+
+
+
+
+
+streamlit
+pandas
+python-dotenv
+groq
