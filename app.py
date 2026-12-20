@@ -1,6 +1,8 @@
 # app.py
 # Web interface for the SBI Banking Chat Assistant (demo).
-# Answers come from chatbot.py. This file only handles the layout.
+# Answers come from chatbot.py. This file only handles the layout and music.
+
+import os
 
 import pandas as pd
 import streamlit as st
@@ -15,6 +17,8 @@ st.set_page_config(
 )
 
 SBI_BLUE = "#1a3c6e"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MUSIC_FILE = os.path.join(BASE_DIR, "assets", "background.mp3")
 
 st.markdown(f"""
 <style>
@@ -27,10 +31,6 @@ st.markdown(f"""
     }}
     .hero h1 {{ color: white; font-size: 1.7rem; margin: 0 0 4px 0; }}
     .hero p {{ color: #dbe6f7; margin: 0; font-size: 0.95rem; }}
-    .notice-card {{
-        background: white; border-left: 4px solid {SBI_BLUE}; border-radius: 10px;
-        padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    }}
     [data-testid="stMetric"] {{
         background: white; border-radius: 12px; padding: 14px;
         box-shadow: 0 1px 4px rgba(0,0,0,0.07);
@@ -58,9 +58,21 @@ if "history" not in st.session_state:
     st.session_state.history = {}
 
 
-# ---------- Sidebar: customer and SBI notices ----------
+# ---------- Sidebar: music, customer and SBI notices ----------
 
 with st.sidebar:
+    st.markdown("### 🎵 Background music")
+    music_on = st.toggle("Play slow music", value=False)
+    if music_on:
+        if os.path.exists(MUSIC_FILE):
+            with open(MUSIC_FILE, "rb") as audio_file:
+                st.audio(audio_file.read(), format="audio/mpeg", autoplay=True)
+            st.caption("If it doesn't start by itself, press play above.")
+        else:
+            st.warning("Music file not found. Check that assets/background.mp3 exists on GitHub.")
+
+    st.divider()
+
     st.markdown("### 👤 Customer")
     customer_ids = sorted(bot.accounts["customer_id"].unique())
     customer_id = st.selectbox("Choose a fake customer", customer_ids)
